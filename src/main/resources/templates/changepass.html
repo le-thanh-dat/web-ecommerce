@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="headfoot::layout(~{::section})">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đổi mật khẩu</title>
+</head>
+
+<body>
+
+    <section>
+        <div class="container" >
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="media border p-3">
+                        <img src="/img/img_avatar3.png" alt="John Doe" class="mr-3 mt-3 rounded-circle" style="width:60px;">
+                        <div class="media-body">
+                            <h4>Admin</h4>
+                            <p style="color: #666666;">Chỉnh sửa thông tin</p>
+                        </div>
+                    </div>
+                    <ul class="list-group list-group-flush list-profile">
+                        <li class="list-group-item"><a class="text-body" href="infouser"><i
+                                    class="fa-regular fa-circle-user fa"></i>Tài khoản của tôi</a></li>
+                        <li class="list-group-item"><a class="text-body" href="changepass"><i class="fa-solid fa-key fa"></i>Đổi
+                                mật khẩu</a></li>
+                        <li class="list-group-item"><a class="text-body" href="myorder"><i
+                                    class="fa-regular fa-rectangle-list fa"></i>Đơn mua</a>
+                        </li>
+                        <li class="list-group-item"><a class="text-body" href="/logout"><i
+                                    class="fa-solid fa-right-from-bracket fa"></i>Đăng xuất</a></li>
+                    </ul>
+                </div>
+        
+                <div class="col-md-9 p-3 mb-5 bg-white rounded box-profile shadow">
+                    <h2>Đổi mật khẩu</h2>
+                    <p style="color: #666666;">Để bảo mật tài khoản, vui lòng
+                        không chia sẻ mật khẩu cho người khác</p>
+                    <hr>
+                    <form id="compareForm" method="post" action="?_method=PUT">
+                        <div class="form-group row">
+                            <label for="pwd_ht" class="col-sm-3 col-form-label">Mật khẩu hiện
+                                tại</label>
+                            <div class="col-sm-5">
+                                <input type="password" class="form-control" id="pwd_ht" name="passOld">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="pwd_new" class="col-sm-3 col-form-label">Mật
+                                khẩu mới</label>
+                            <div class="col-sm-5">
+                                <input type="password" class="form-control" id="password1" name="passNew">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="confirmation_pwd" class="col-sm-3 col-form-label">Nhập lại mật
+                                khẩu mới</label>
+                            <div class="col-sm-5">
+                                <input type="password" class="form-control" id="password2" name="confirm_password">
+                            </div>
+                        </div>
+        
+                        <div class="form-group row row-btn-accept">
+                            <button class="btn-accept" type="submit">Xác nhận</button>
+                        </div>
+                    </form>
+        
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

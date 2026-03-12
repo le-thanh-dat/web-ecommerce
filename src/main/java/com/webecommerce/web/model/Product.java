@@ -49,11 +49,11 @@ public class Product {
 	
 
 	//getters and setters
-	public int getID() {
+	public int getId() {
 		return id;
 	}
 
-	public void setID(int iD) {
+	public void setId(int iD) {
 		id = iD;
 	}
 

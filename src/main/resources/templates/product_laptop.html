@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="headfoot::layout(~{::section})">
 
 <head>
     <meta charset="UTF-8">
@@ -14,56 +14,11 @@
 <body>
 
 
-
-    <div class="container bg-color">
-
-        <nav class="navbar navbar-expand-lg navbar-light">
-            <a class="navbar-brand" href="#"><img src="images/logo.png" alt=""></a>
-
-
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse d-flex justify-content-end" id="navbarNav">
-                <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a class="nav-link" href="/">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#product">Product</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#about us">About us</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link " href="#contact us">Contact us</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="login"> LogIn</a>
-                    </li>
-                </ul>
-            </div>
-        </nav>
-    </div>
-
-
-
-
-
-
+<section>
     <div class="container">
-
-        <div class="form-group search">
-            <input type="search" id="search-input" class="form-control" placeholder="Tìm kiếm">
-            <button class="btn btn-group" id="search-button">Tìm kiếm</button>
-
-        </div>
-
-
-        <div class="form-group">
-            <label for="sort-select">Sắp xếp theo giá:</label>
-            <select id="sort-select" class="form-control">
+        <div class="form-group sort-value">
+            <label for="sort-select"><i class="fa-solid fa-sliders"></i></label>
+            <select id="sort-select" class="form-control sort">
                 <option value="price-asc">Giá thấp đến cao</option>
                 <option value="price-desc">Giá cao đến thấp</option>
             </select>
@@ -135,103 +90,6 @@
         </div>
 
     </div>
-
-    <footer>
-        <small>©touhedul haque. All rights reserved 2020. practice e-commerce site by RAZz, Zürich, Switzerland.</small>
-    </footer>
-
-
-
-    <script>
-        const productsList = [
-            "Laptop Dell XPS 13",
-            "MacBook Pro 14",
-            "iPhone 15 Pro",
-            "Samsung Galaxy S24",
-            "Tai nghe Sony WH-1000XM5",
-            "Chuột Logitech MX Master 3S",
-            "Bàn phím cơ Keychron K6",
-            "Màn hình LG UltraFine 5K",
-            "SSD Samsung 980 Pro",
-            "Apple iPad Pro 12.9"
-        ];
-
-        const searchInput = document.getElementById("search-input");
-        const searchButton = document.getElementById("search-button");
-        const suggestionsBox = document.createElement("ul");
-        suggestionsBox.classList.add("suggestions-list");
-        document.querySelector(".search").appendChild(suggestionsBox);
-
-        document.addEventListener("DOMContentLoaded", function () {
-            searchInput.addEventListener("input", () => {
-                const query = searchInput.value.toLowerCase();
-                suggestionsBox.innerHTML = "";
-                if (query) {
-                    const filteredProducts = productsList.filter(product => product.toLowerCase().includes(query));
-                    filteredProducts.forEach(product => {
-                        const suggestionItem = document.createElement("li");
-                        suggestionItem.textContent = product;
-                        suggestionItem.addEventListener("click", () => {
-                            searchInput.value = product;
-                            suggestionsBox.innerHTML = "";
-                        });
-                        suggestionsBox.appendChild(suggestionItem);
-                    });
-                }
-            });
-
-            searchButton.addEventListener("click", function () {
-                let searchValue = searchInput.value.toLowerCase().trim();
-                let products = document.querySelectorAll(".product-card"); // Chỉ lấy thẻ chứa sản phẩm
-                let rowContainer = document.querySelector(".row"); // Lấy div chứa danh sách sản phẩm
-
-                let hasResult = false; // Kiểm tra có sản phẩm nào phù hợp không
-
-                products.forEach(product => {
-                    let productName = product.querySelector(".card-title").textContent.toLowerCase();
-                    if (productName.includes(searchValue)) {
-                        product.parentElement.style.display = "block"; // Hiển thị lại sản phẩm
-                        hasResult = true;
-                    } else {
-                        product.parentElement.style.display = "none"; // Ẩn sản phẩm không khớp
-                    }
-                });
-
-                // Nếu không có kết quả nào, hiển thị thông báo
-                if (!hasResult) {
-                    rowContainer.innerHTML = `<div class="col-12 text-center"><p>Không tìm thấy sản phẩm</p></div>`;
-                }
-            });
-        });
-
-        // CSS để hiển thị danh sách gợi ý
-        const style = document.createElement("style");
-        style.innerHTML = `
-    .suggestions-list {
-        list-style: none;
-        padding: 0;
-        margin-top: 50px;
-        border: 1px solid #ddd;
-        max-height: 150px;
-        overflow-y: auto;
-        background: white;
-        position: absolute;
-        width: 100%;
-        z-index: 1000;
-    }
-    .suggestions-list li {
-        padding: 8px;
-        cursor: pointer;
-    }
-    .suggestions-list li:hover {
-        background: #f0f0f0;
-    }
-`;
-        document.head.appendChild(style);
-    </script>
-
-
-
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             const sortSelect = document.getElementById("sort-select");
@@ -255,29 +113,7 @@
             });
         });
     </script>
-
-
-
-
-
-
-
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
-        integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
-        crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
-        integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
-        crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"
-        integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI"
-        crossorigin="anonymous"></script>
-
-
-
-
-
-
-
+</section>
 </body>
 
 </html>

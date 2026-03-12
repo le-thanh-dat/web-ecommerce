@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+ <html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý sản phẩm</title>
+</head>
+
+<body>
+    <section>
+        <div class="container " style = "margin:50px">
+            <div class="col-md-12">
+                <div class="card card-sh p-3">
+
+                    <!-- Hiển thị lỗi -->
+                    <div th:if="${error}" class="alert alert-danger" role="alert">
+                        <span th:text="${error}"></span>
+                    </div>
+
+                    <!-- Hiển thị thành công -->
+                    <div th:if="${success}" class="alert alert-success" role="alert">
+                        <span th:text="${success}"></span>
+                    </div>
+
+                    <!-- Header bảng -->
+                    <div class="row font-weight-bold border-bottom py-2">
+                        <div class="col">Tên Sản Phẩm</div>
+                        <div class="col">Hình ảnh</div>
+                        <div class="col">Giá</div>
+                        <div class="col">Thao tác</div>
+                    </div>
+
+                    <!-- Duyệt danh sách sản phẩm -->
+                    <div th:each="p : ${products}">
+                        <div class="row align-items-center border-bottom py-2">
+                            <div class="col" th:text="${p.name}">Tên sản phẩm</div>
+                            <div class="col">
+                                <img th:src="@{'/images/' + ${p.image}}" alt="Ảnh sản phẩm"
+                                    style="width: 80px; height: auto;">
+                            </div>
+                            <div class="col"
+                                th:text="${#numbers.formatDecimal(p.price, 0, 'COMMA', 2, 'POINT')} + ' đ'">Giá</div>
+                            <div class="col">
+                                <div class="row">
+                                    <div class="col">
+                                        <button type="button" class="btn btn-outline-primary btn-edit"
+                                            data-toggle="modal" th:attr="data-target='#editModal__' + ${p.id}">
+                                            <i class="fa-solid fa-pen-to-square"></i>
+                                        </button>
+                                    </div>
+                                    <div class="col">
+                                        <form th:action="@{/admin/deleteProduct/{id}(id=${p.id})}" method="get"
+                                            onsubmit="return confirm('Bạn có chắc muốn xóa?');">
+                                            <button type="submit" class="btn text-danger">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Modal chỉnh sửa -->
+                        <div class="modal fade" th:id="'editModal__' + ${p.id}" tabindex="-1" role="dialog"
+                            aria-labelledby="editModalLabel" aria-hidden="true">
+                            <div class="modal-dialog modal-lg" role="document">
+                                <div class="modal-content">
+                                    <form th:action="@{/admin/update}" method="post" enctype="multipart/form-data">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title">Chỉnh sửa sản phẩm</h5>
+                                            <button type="button" class="close" data-dismiss="modal"
+                                                aria-label="Close">
+                                                <span aria-hidden="true">&times;</span>
+                                            </button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <input type="hidden" name="id" th:value="${p.id}" />
+
+                                            <div class="mb-3">
+                                                <label class="form-label">Tên sản phẩm</label>
+                                                <input type="text" class="form-control" name="name" th:value="${p.name}" required />
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label">Mô tả</label>
+                                                <textarea class="form-control" name="description" rows="3" required
+                                                    th:text="${p.description}"></textarea>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label">Giá</label>
+                                                <input type="number" class="form-control" name="price"
+                                                    th:value="${p.price}" required />
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label">Số lượng</label>
+                                                <input type="number" class="form-control" name="quantity"
+                                                    th:value="${p.quantity}" required />
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label">Ảnh (chọn ảnh mới nếu muốn thay)</label>
+                                                <input type="file" name="image" class="form-control" />
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label>Danh mục</label>
+                                                <select class="form-control" name="idcategory" required>
+                                                    <option value="">-- Chọn danh mục --</option>
+                                                    <option th:each="c : ${categories}" th:value="${c.id}"
+                                                        th:selected="${c.id == p.idcategory.id}" th:text="${c.name}">
+                                                    </option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+                                            <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+</body>
+
+</html>

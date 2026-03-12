@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="base::layout(~{::section})">
-
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base::layout(~{::section})}">
 <head>
 	<meta charset="UTF-8">
 	<title>Admin Dashboard</title>
@@ -81,7 +81,7 @@
 
 				<!-- View Product -->
 				<div class="col">
-					<a href="#" class="text-decoration-none">
+					<a href="/admin/edit" class="text-decoration-none">
 						<div class=" card-sh text-center border-0 bg-light p-3">
 							<div class="card-body">
 								<i class="fa-solid fa-calendar text-secondary icon-box"></i>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="headfoot::layout(~{::section})">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đơn mua</title>
+</head>
+
+<body>
+
+    <section>
+        <div class="container" >
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="media border p-3">
+                        <img src="/img/img_avatar3.png" alt="" class="mr-3 mt-3 rounded-circle" style="width:60px;">
+                        <div class="media-body">
+                            <h4>Admin</h4>
+                            <p style="color: #666666;">Chỉnh sửa thông tin</p>
+                        </div>
+                    </div>
+                    <ul class="list-group list-group-flush list-profile">
+                        <li class="list-group-item"><a class="text-body" href="infouser"><i
+                                    class="fa-regular fa-circle-user fa"></i>Tài khoản của tôi</a></li>
+                        <li class="list-group-item"><a class="text-body" href="changepass"><i class="fa-solid fa-key fa"></i>Đổi
+                                mật khẩu</a></li>
+                        <li class="list-group-item"><a class="text-body" href="myorder"><i
+                                    class="fa-regular fa-rectangle-list fa"></i>Đơn mua</a>
+                        </li>
+                        <li class="list-group-item"><a class="text-body" href="/logout"><i
+                                    class="fa-solid fa-right-from-bracket fa"></i>Đăng xuất</a></li>
+                    </ul>
+                </div>
+        
+                <div class="col-md-9 shadow p-3 mb-5 bg-white rounded box-profile">
+                    <h2>Đơn hàng của tôi</h2> 
+                    <hr>
+                    <div class="card mt-2">
+                        <div class="card-header">
+                            <div class="col-12">
+                                <div class="row">
+                                    <div class="col-md-7 col-sm-6 col-id-mobile">
+                                        <b>Mã đơn hàng - 123</b>
+                                    </div>
+                                    <div class="col-md-5 col-sm-6 text-right col-status-mobile">
+                                        <button type="button" class="btn btn btn-success btn-sm">Chờ xử lý</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="col-12">
+                                <div class="row mt-1">
+                                    <div class="col-md-2 col-sm-3">
+                                        <img class="img-circle " src="/uploads/0b756be7-acde-45ad-9d11-83fc1ce6cc9b_42b0c2173867433.6497ebed733a9.jpg" alt="" width="100%">
+                                    </div>
+                                    <div class="col-md-8 col-sm-6 mt-3">
+                                        <b>Tên sản phẩm</b>
+                                    </div>
+                                    <div class="col-md-2 col-sm-3 mt-3 col-price-tab col-price-moblie">
+                                        <br><small>x1</small>
+                                        <p class="text-danger">100000 <u>đ</u></p>
+                                    </div>
+                                </div>
+                                <hr class="hr-mobile">
+                                <div class="row"> 
+                                    <div class="col-md-7 col-sm-6">
+                                    </div>
+                                    <div class="col-md-3 col-sm-3 text-right col-ship-mobile">
+                                        <p>Tiền ship: </p>
+                                    </div>
+                                    <div class="col-md-2 col-sm-3 col-price-tab col-tprice-moblie">
+                                        <p class="text-danger">30,000 <u>đ</u></p>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-7 col-sm-6">
+                                    </div>
+                                    <div class="col-md-3 col-sm-3 text-right col-ship-mobile">
+                                        <p>Tổng số tiền: </p>
+                                    </div>
+                                    <div class="col-md-2 col-sm-3 col-price-tab col-tprice-moblie">
+                                        <p class="text-danger">100000<u>đ</u></p>
+                                    </div>
+                                </div>
+                                <div class="row text-right">
+                                    <div class="col-12 text-right">
+                                        <a class="text-dark btn btn-outline-info mr-2" href=""
+                                                style="text-decoration: none">Xem chi tiết</a>
+                                       
+                                        <a href="#" class="btn btn-outline-info text-dark btn-delete-order" data-id=""
+                                                data-toggle="modal" data-target="#delete_myorder_model" style="text-decoration: none">Hủy đơn hàng</a>
+                                
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+        
+            </div>
+        </div>
+        
+        <!-- Modal confirm delete shoe -->
+        <div id="delete_myorder_model" class="modal fade" tabindex="-1" role="dialog">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Bạn có chắc muốn hủy đơn hàng?</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Hành động không thể khôi phục. Đơn hàng của bạn sẽ bị hủy!</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button id="btn-delete-myorder" type="button" class="btn btn-danger">Xác nhận</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <form name="delete-order-form" method="POST"></form>
+        
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                var deleteOrderForm = document.forms['delete-order-form'];
+                var btnDeleteMyOrder = document.getElementById('btn-delete-myorder')
+                var orderItemId
+        
+                $('#delete_myorder_model').on('show.bs.modal', function (event) {
+                    var button = $(event.relatedTarget)
+                    orderItemId = button.data('id')
+                })
+        
+                btnDeleteMyOrder.onclick = function () {
+                    deleteOrderForm.action = '/shoes/my-order/' + orderItemId + '/delete?_method=DELETE';
+                    deleteOrderForm.submit();
+                };
+            })
+        
+        </script>
+        
+    </section>
+</body>
+
+</html>

@@ -13,6 +13,29 @@
 
 }
 
+
+.navbar-brand img {
+    max-height: 40px;
+}
+
+.dropdown-menu {
+    min-width: 150px;
+}
+
+.navbar-nav .nav-link {
+    padding-right: 15px;
+    padding-left: 15px;
+}
+
+.navbar {
+    height: 100px !important;
+}
+
+.navbar .container {
+    margin-top: 80px;
+}
+
+
 /* The container <div> - needed to position the dropdown content */
 .dropdown {
     position: relative;
@@ -650,15 +673,44 @@ body {
     display: flex;
 }
 
+
+.suggestions-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border: 1px solid #ddd;
+    max-height: 150px;
+    overflow-y: auto;
+    background: white;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.suggestion-item {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.suggestion-item:hover {
+    background-color: #f0f0f0;
+}
+
+
 .search input {
     width: 40%;
 }
 
 .card {
-    height: 700px;
+    height: 600px;
     border-radius: 15px !important;
 }
 
+.card .title {
+    height: 50px;
+}
 
 
 .cart_product {
@@ -709,6 +761,7 @@ body {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     border-radius: 10px;
     padding: 15px;
+    height: auto !important;
 }
 
 .card-sh:hover {
@@ -781,11 +834,12 @@ body {
 .info .cart_product .row {
     width: 100%;
 }
-.info .ml{
+
+.info .ml {
     margin-left: 150px;
 }
 
-.address .ml{
+.address .ml {
     margin-left: 150px;
 }
 
@@ -794,7 +848,7 @@ body {
 }
 
 
-.cart_product_text{
+.cart_product_text {
     font-size: 18px;
     font-weight: 600px;
 }
@@ -804,7 +858,8 @@ body {
 .fl-right {
     text-align: right;
 }
-.info_pay .ml{
+
+.info_pay .ml {
     margin-left: 150px;
 }
 
@@ -854,19 +909,204 @@ body {
 }
 
 
-.first a{
+.first a {
     text-decoration: none;
     color: #555;
 }
 
-.first a:hover{
+.first a:hover {
     text-decoration: none;
     color: #555;
 }
 
+/*edit*/
+.edit_img {
+    width: 50px;
+    height: 50px;
+}
+.edit_text{
+    line-height: 50px;
+}
 
+.sort-value {
+    display: flex;
+}
+
+.sort {
+    width: 200px !important;
+    margin-left: 10px;
+    border-width: 10px;
+}
+
+
+.forget-password {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.forget-password .container {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+.forget-password h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.forget-password label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+
+}
+
+.forget-password input[type="email"] {
+    width: 90%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.forget-password button {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+
+}
+
+.forget-password button:hover {
+    background-color: #0056b3;
+}
+
+.forget-password .back-link {
+    display: block;
+    margin-top: 10px;
+    text-align: center;
+    color: #007bff;
+    text-decoration: none;
+}
+
+.forget-password .back-link:hover {
+    color: #0056b3;
+    text-align: none;
+}
+
+
+.list-profile a {
+    text-decoration: none;
+    color: black;
+  }
+  
+  .list-profile .fa {
+    font-size: 14px;
+    margin-right: 5px;
+    min-width: 17px;
+  }
+  
+  .box-profile {
+    border: solid #e6e6e6 1px;
+    box-shadow: -5px 0px 10px rgba(0, 0, 0, 0.3);
+  }
+
+.btn-update {
+    display: block;
+    margin: 0 auto;
+    /* Giúp nút nằm giữa */
+    background-color: rgb(30, 144, 255);
+    /* Màu  cho nút */
+    color: white;
+    /* Màu chữ trắng */
+    padding: 10px 20px;
+    /* Khoảng cách bên trong nút */
+    border: none;
+    /* Xóa đường viền */
+    border-radius: 5px;
+    /* Bo tròn góc nút */
+    font-size: 16px;
+    /* Kích thước chữ */
+    font-weight: bold;
+    /* Chữ đậm */
+    cursor: pointer;
+    /* Thay đổi con trỏ khi hover */
+    transition: background-color 0.3s ease;
+    /* Hiệu ứng mượt khi hover */
+  }
+  
+  .btn-update:hover {
+    background-color: #6633FF;
+  }
+
+
+  .btn-accept {
+    background-color: #00BB00;
+    /* Màu  cho nút */
+    color: white;
+    /* Màu chữ trắng */
+    padding: 10px 20px;
+    /* Khoảng cách bên trong nút */
+    border: none;
+    /* Xóa đường viền */
+    border-radius: 5px;
+    /* Bo tròn góc nút */
+    font-size: 16px;
+    /* Kích thước chữ */
+    font-weight: bold;
+    /* Chữ đậm */
+    cursor: pointer;
+    /* Thay đổi con trỏ khi hover */
+    transition: background-color 0.3s ease;
+    /* Hiệu ứng mượt khi hover */
+  }
+  
+  .btn-accept:hover {
+    background-color: #00AA00;
+  }
+
+  .row-btn-accept {
+    margin-left: 212px !important;
+    margin-bottom: 50px !important;
+  }
+
+  .row-btn-accept {
+    margin-left: 0;
+  }
 /*footer*/
 footer {
-    color: orchid;
+    background-color: #333;
+    color: white;
     text-align: center;
+    font-weight: 700;
+    font-size: 19px;
+}
+
+
+
+.footer a:hover {
+    text-decoration: underline;
+    color: #f8d100;
+}
+
+.footer ul {
+    padding-left: 0;
+}
+
+.footer ul li {
+    list-style: none;
+    margin-bottom: 8px;
 }
